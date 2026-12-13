@@ -1,7 +1,7 @@
 # Intel AX210 Wi-Fi and Bluetooth on macOS Sonoma, Sequoia and Tahoe
 
 <p align="center">
-<img src="img/Wi-Fi.png">
+<img src="img/Wi-Fi.png" alt="Wi-Fi">
 </p>
 
 ## Choose your starting point
@@ -30,10 +30,10 @@ The card can be purchased in 2 different ways:
 <table>
 <tr>
 <td>
-  <img src="img/Card and adapter.png">
+  <img src="img/Card and adapter.png" alt="Card and adapter">
  </td>
 <td>
-  <img src="img/AX210 card.jpg">
+  <img src="img/AX210 card.jpg" alt="AX210 card">
  </td>
 </tr>
 </table>
@@ -65,7 +65,7 @@ The kexts are available on the OpenIntelWireless site. There are 2 ways to insta
 Both kexts should not be used at the same time, only one of them. I have tried both and they seem to have worked well. The card is well detected, as you can see in Hackintool.
 
 <p align="left">
-<img width="740" src="img/AX210 Hackintool.png">
+<img width="740" src="img/AX210 Hackintool.png" alt="AX210 Hackintool">
 </p>
 
 **Note about macOS 14.4 Sonoma**: Apple has changed parts of the Wi-Fi stack. For this macOS you must get AirportItlwm v2.3.0 for Sonoma 14.4. itlwm.kext 2.3.0 + Heliport 1.5.0 work fine too.
@@ -172,7 +172,7 @@ DefinitionBlock ("", "SSDT", 2, "DRTNIA", "GPRW", 0x00000000)
 	</dict>
 ```
 
-You can read more deeply about this SSDT and patch at [0D/6D patch](https://github.com/jsassu20/OpenCore-HotPatching-Guide/tree/master/12-060D%20Patch/12-1-Common%20060D%20patch).
+Before applying the example, compare your firmware methods with [Dortania’s instant wake guide](https://dortania.github.io/OpenCore-Post-Install/usb/misc/instant-wake.html). Check whether your system uses `GPRW`, `UPRW` or `LANC`. Keep the original EFI available for rollback.
 
 ---
 
@@ -193,17 +193,17 @@ This is correct since the project is called `itlwm`. But I prefer Hackintool to 
 By default it is like this:
 
 <p align="left">
-<img width="660" src="img/itlwm name.png">
+<img width="660" src="img/itlwm name.png" alt="itlwm name">
 </p>
 <p align="left">
-<img width="440" src="img/Hackintool itlwm.png">
+<img width="440" src="img/Hackintool itlwm.png" alt="Hackintool itlwm">
 </p>
 
 But, changing to `Name=AirportItlwm`, Hackintool displays the active kext in a way I like better.
 
 <p align="left">
-<img width="660" src="img/AirportItlwm name.png">
+<img width="660" src="img/AirportItlwm name.png" alt="AirportItlwm name">
 </p>
 <p align="left">
-<img width="440" src="img/Hackintool AirportItlwm.png">
+<img width="440" src="img/Hackintool AirportItlwm.png" alt="Hackintool AirportItlwm">
 </p>
