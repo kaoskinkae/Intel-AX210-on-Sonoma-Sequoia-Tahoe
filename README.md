@@ -10,6 +10,12 @@
 <img src="img/Wi-Fi.png" alt="Wi-Fi">
 </p>
 
+## Upstream releases · 2026-12-13
+
+The Intel drivers are published by [OpenIntelWireless/itlwm v2.3.0](https://github.com/OpenIntelWireless/itlwm/releases/tag/v2.3.0) and [OpenIntelWireless/IntelBluetoothFirmware v2.4.0](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases/tag/v2.4.0). BlueToolFixup is included in [acidanthera/BrcmPatchRAM 2.7.2](https://github.com/acidanthera/BrcmPatchRAM/releases/tag/2.7.2). The two Sonoma AirportItlwm builds target different macOS revisions. Use the build matching your system.
+
+[Verified package names, authors and checksums](https://github.com/kaoskinkae/kaoskinkae/blob/main/KEXTS.md)
+
 ## Choose your starting point
 
 - **Replacing a patched Broadcom card** — Read the [OCLP migration notes](#revert-oclp-patch-and-configplist-changes) before changing the EFI.
