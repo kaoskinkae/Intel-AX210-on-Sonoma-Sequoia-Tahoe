@@ -1,8 +1,18 @@
-# Wi-Fi 6 Intel AX210 on macOS Sonoma, Sequoia and Tahoe
+# Intel AX210 Wi-Fi and Bluetooth on macOS Sonoma, Sequoia and Tahoe
 
 <p align="center">
 <img src="img/Wi-Fi.png">
 </p>
+
+## Choose your starting point
+
+- **Replacing a patched Broadcom card** — Read the [OCLP migration notes](#revert-oclp-patch-and-configplist-changes) before changing the EFI.
+- **Installing a new AX210** — Check the [hardware](#hardware), then test [Wi-Fi](#installing-wifi-module) and [Bluetooth](#installing-bluetooth-module) separately.
+- **Troubleshooting** — Review [instant wake](#instant-wake-after-sleep) only if the symptom appears after installation.
+
+Keep a working EFI and an alternate network connection available. Check driver compatibility with your exact macOS build before switching cards.
+
+## Background
 
 macOS Sonoma removed drivers for Broadcom Wi-Fi cards found in Mac models prior to 2017. One of the affected cards is the Fenvi T-919, widely used in Hacks. OCLP developers published a fix that allows these Wi-Fi to work in Sonoma and Sequoia, adding this feature to the root patches that OCLP can apply. In order to apply root patches, OCLP requires macOS to run with some relaxed security features: SecureBootModel disabled and SIP partially disabled. This still represents a certain loss of security in macOS, as some users have noted.
 
@@ -10,7 +20,7 @@ Here I propose a model of Intel Wi-Fi card that by default lacks support but can
 
 ---
 
-### Hardware
+## Hardware
 
 The card can be purchased in 2 different ways:
 
@@ -30,7 +40,7 @@ The card can be purchased in 2 different ways:
 
 ---
 
-### Revert OCLP patch and config.plist changes
+## Revert OCLP patch and config.plist changes
 
 If you have been using Fenvi or Broadcom Wi-Fi, you must revert all the settings related to config.plist and OCLP root patch.
 
@@ -45,7 +55,7 @@ From OpenCore-Patcher (OCLP) >> Post-Install Root Patch >> Revert Root Patches.
 
 ---
 
-### Installing wifi module
+## Installing wifi module
 
 The kexts are available on the OpenIntelWireless site. There are 2 ways to install Wi-Fi:
 
@@ -68,7 +78,7 @@ Heliport app is part of the OpenIntelWireless project, you can get it in the [re
 
 ---
 
-### Installing Bluetooth module
+## Installing Bluetooth module
 
 On Monterey and newer you have to install 3 extensions:
 
@@ -76,9 +86,9 @@ On Monterey and newer you have to install 3 extensions:
 * `IntelBluetoothFirmware.kext`: load the firmware to the device and set the device name in USB Host Controller to Bluetooth USB Host Controller.
 * `BlueToolFixup.kext` (available in Acidanthera's [BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) package): on macOS Monterey `IntelBluetoothInjector.kext`stopped working due to changes made by Apple to the Bluetooth stack.
 
-`IntelBTPatcher.kext `and `IntelBluetoothFirmware.kext` are inside the `IntelBluetooth` package available in the [releases](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases) page.
+`IntelBTPatcher.kext` and `IntelBluetoothFirmware.kext` are inside the `IntelBluetooth` package available in the [releases](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases) page.
 
-### Instant wake after sleep
+## Instant wake after sleep
 
 There are users, myself included, experience this behavior of waking up immediately after sleep when using the Bluetooth module on Intel cards together with OpenIntelWireless kexts.
 
@@ -86,7 +96,7 @@ I reported this as an issue to the developer almost long time ago ([Sleep/instan
 
 There is a fix. Adding `SSDT-GPRW.aml` to the ACPI folder and config.plist, and adding the patch `Change GPRW to XPRW, needs SSDT-GPRW.aml` to ACPI >> Patch in config.plist, the PC properly enters sleep, but only wakes up from the power button; the ability to wake from the keyboard or mouse is lost. It's a drawback, certainly, but preferable to losing the sleep functionality.
 
-#### SSDT-GPRW
+### SSDT-GPRW
 
 ```c++
 DefinitionBlock ("", "SSDT", 2, "DRTNIA", "GPRW", 0x00000000)
@@ -121,7 +131,7 @@ DefinitionBlock ("", "SSDT", 2, "DRTNIA", "GPRW", 0x00000000)
 }
 ```
 
-#### Change GPRW to XPRW patch
+### Change GPRW to XPRW patch
 
 ```xml
 	<key>ACPI</key>
@@ -166,13 +176,13 @@ You can read more deeply about this SSDT and patch at [0D/6D patch](https://gith
 
 ---
 
-### Summary
+## Summary
 
 This hardware is a valid option for those who do not have Broadcom Wi-Fi in macOS Sonoma+ or do not want to apply OCLP root patches. It is not expensive and easy to install. As a main drawback, the features of the Apple ecosystem are lost (all with `itlwm.kext` and most with `AirportItlwm.kext`). Airdrop does not work in any way and this is the feature that I miss the most with respect to the Fenvi.
 
 ---
 
-### Note about Hackintool
+## Note about Hackintool
 
 Very small issue.
 
