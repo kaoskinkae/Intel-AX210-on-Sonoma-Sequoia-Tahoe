@@ -4,6 +4,8 @@
 >
 > **[Emilio P Egido (perez987)](https://github.com/perez987/Intel-AX210-on-Sonoma-Sequoia-Tahoe)** wrote the original AX210 guide. Copyright © 2023 Emilio P Egido. This adaptation retains the [MIT license](./LICENSE). **[OpenIntelWireless](https://github.com/OpenIntelWireless/itlwm)** develops the Intel drivers. **Acidanthera** supplies BlueToolFixup through [BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM). First-person observations below are retained from Egido’s account.
 
+[![guide · Sonoma to Tahoe](https://img.shields.io/badge/guide-Sonoma%20to%20Tahoe-166b72?style=flat)](https://github.com/kaoskinkae/Intel-AX210-on-Sonoma-Sequoia-Tahoe#readme)
+
 <p align="center">
 <img src="img/Wi-Fi.png" alt="Wi-Fi">
 </p>
@@ -136,6 +138,8 @@ DefinitionBlock ("", "SSDT", 2, "DRTNIA", "GPRW", 0x00000000)
 ```
 
 ### Change GPRW to XPRW patch
+
+The sample below matches the bytes for `GPRW` followed by `02`. It has no table filter and no match limit. Check the match count and target method in your own firmware first. Avoid applying the patch if other methods would be affected or if `XPRW` already exists. The XML is a fragment. Preserve your existing ACPI entries when adapting it.
 
 ```xml
 	<key>ACPI</key>
